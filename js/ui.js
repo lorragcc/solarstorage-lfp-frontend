@@ -10,9 +10,11 @@ const DOM = {
   historyBody: document.getElementById("historyBody"),
 };
 
-function preencherFormulario(valores) {
+let historicoCache = [];
+
+function preencherFormulario(formEl, valores) {
   Object.entries(valores).forEach(([campo, valor]) => {
-    const input = DOM.form.elements[campo];
+    const input = formEl.elements[campo];
     if (input) input.value = valor;
   });
 }
@@ -45,6 +47,7 @@ function exibirErro(mensagem) {
 }
 
 function renderizarHistorico(lista) {
+  historicoCache = lista;
   DOM.historyBody.innerHTML = lista
     .map((item) => {
       const pct = (item.probability_degraded * 100).toFixed(1);
@@ -58,6 +61,10 @@ function renderizarHistorico(lista) {
         <td>${item.fast_charge_pct}%</td>
         <td>${item.avg_c_rate}</td>
         <td>${item.depth_of_discharge_pct}%</td>
+        <td class="actions-cell">
+          <button type="button" class="btn-sm btn-warning" data-edit="${item.id}">✏️ Editar</button>
+          <button type="button" class="btn-sm btn-danger" data-delete="${item.id}">Excluir</button>
+        </td>
       </tr>`;
     })
     .join("");

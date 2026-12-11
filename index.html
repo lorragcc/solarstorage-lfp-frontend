@@ -43,7 +43,7 @@
           <legend>Regime de Carga e Profundidade de Descarga</legend>
           <div class="inputs-row">
             <div class="form-group"><label>Carga Rápida [0–100 %]<input type="number" step="0.5" min="0" max="100" name="fast_charge_pct" required /></label></div>
-            <div class="form-group"><label>Taxa Média C-Rate [0.01–5.0 C]<input type="number" step="0.05" min="0.01" max="5" name="avg_c_rate" required /></label></div>
+            <div class="form-group"><label>Taxa Média C-Rate [0.01–5.0 C]<input type="number" step="0.01" min="0.01" max="5" name="avg_c_rate" required /></label></div>
             <div class="form-group"><label>Profundidade Descarga [5–100 %]<input type="number" step="0.5" min="5" max="100" name="depth_of_discharge_pct" required /></label></div>
           </div>
         </fieldset>
@@ -61,10 +61,7 @@
         <div id="statusBadge" class="badge">SAUDÁVEL</div>
         <p id="statusDescription" class="status-desc"></p>
         <div class="prob-wrapper">
-          <div class="prob-header">
-            <span>Probabilidade de Degradação (SoH < 85%)</span>
-            <strong id="probValue">0.0%</strong>
-          </div>
+          <div class="prob-header"><span>Probabilidade de Degradação (SoH < 85%)</span><strong id="probValue">0.0%</strong></div>
           <div class="progress-bar"><div id="probBar" class="progress-fill"></div></div>
         </div>
       </div>
@@ -72,20 +69,16 @@
     </section>
 
     <section class="card-box full-span">
-      <div class="history-header">
-        <div class="card-header">
-          <div class="icon-wrapper icon-blue">📊</div>
-          <h3>Histórico de Diagnósticos LFP (SQLite)</h3>
-        </div>
-        <button type="button" class="btn-danger btn-sm" id="btnClearHistory">Limpar Histórico</button>
+      <div class="card-header">
+        <div class="icon-wrapper icon-blue">📊</div>
+        <h3>Histórico de Diagnósticos LFP (SQLite)</h3>
       </div>
       <div class="table-wrapper">
         <table class="data-table">
           <thead>
             <tr>
-              <th>ID</th><th>Diagnóstico</th><th>Prob. Degradação</th><th>Ciclos</th>
-              <th>Temp. (°C)</th><th>Resistência (mOhm)</th><th>Carga Rápida (%)</th>
-              <th>C-Rate</th><th>DoD (%)</th>
+              <th>ID</th><th>Diagnóstico</th><th>Prob. Degradação</th><th>Ciclos</th><th>Temp. (°C)</th>
+              <th>Resistência (mOhm)</th><th>Carga Rápida (%)</th><th>C-Rate</th><th>DoD (%)</th><th>Ações</th>
             </tr>
           </thead>
           <tbody id="historyBody"></tbody>
@@ -93,9 +86,33 @@
       </div>
     </section>
   </main>
+
+  <div id="editModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <h3 id="editModalTitle">Editar Diagnóstico #0</h3>
+      <form id="editForm">
+        <input type="hidden" name="id" />
+        <div class="grid-modal">
+          <div class="form-group"><label>Ciclos Acumulados [0–5000]<input type="number" step="1" min="0" max="5000" name="cycle_count" required /></label></div>
+          <div class="form-group"><label>Temperatura Média [-30 a 90 °C]<input type="number" step="0.1" min="-30" max="90" name="battery_temp_c" required /></label></div>
+          <div class="form-group"><label>Resistência Interna [1–250 mOhm]<input type="number" step="0.1" min="1" max="250" name="internal_resistance_mohm" required /></label></div>
+          <div class="form-group"><label>Carga Rápida [0–100 %]<input type="number" step="0.5" min="0" max="100" name="fast_charge_pct" required /></label></div>
+          <div class="form-group"><label>Taxa Média C-Rate [0.01–5.0 C]<input type="number" step="0.01" min="0.01" max="5" name="avg_c_rate" required /></label></div>
+          <div class="form-group"><label>Profundidade Descarga [5–100 %]<input type="number" step="0.5" min="5" max="100" name="depth_of_discharge_pct" required /></label></div>
+        </div>
+        <div id="editErrorAlert" class="error-alert hidden"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="btnCancelEdit">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar e Recalcular</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/modal.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

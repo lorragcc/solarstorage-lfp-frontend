@@ -8,11 +8,11 @@ async function atualizarHistorico() {
 }
 
 document.getElementById("btnPresetHealthy").addEventListener("click", () => {
-  preencherFormulario(PRESETS.healthy);
+  preencherFormulario(DOM.form, PRESETS.healthy);
 });
 
 document.getElementById("btnPresetDegraded").addEventListener("click", () => {
-  preencherFormulario(PRESETS.degraded);
+  preencherFormulario(DOM.form, PRESETS.degraded);
 });
 
 DOM.form.addEventListener("submit", async (evento) => {
@@ -34,10 +34,21 @@ DOM.form.addEventListener("submit", async (evento) => {
   }
 });
 
-document.getElementById("btnClearHistory").addEventListener("click", async () => {
-  await limparHistoricoApi();
-  await atualizarHistorico();
+DOM.historyBody.addEventListener("click", async (evento) => {
+  const btnEdit = evento.target.closest("[data-edit]");
+  if (btnEdit) {
+    abrirModalEdicao(Number(btnEdit.dataset.edit));
+    return;
+  }
+
+  const btnDelete = evento.target.closest("[data-delete]");
+  if (btnDelete) {
+    const id = Number(btnDelete.dataset.delete);
+    if (!confirm(`Deseja excluir o diagnóstico #${id}?`)) return;
+    await excluirPredicaoApi(id);
+    await atualizarHistorico();
+  }
 });
 
-preencherFormulario(PRESETS.healthy);
+preencherFormulario(DOM.form, PRESETS.healthy);
 atualizarHistorico();
